@@ -78,7 +78,7 @@
       "title": "Zeno AI Studio",
       "status": "نموذج أولي قيد التطوير",
       "stage": "development",
-      "description": "منصة لتطوير البرمجيات وإدارة المشاريع، مبنية باستخدام Python وFlask وتضم محرر أكواد ومساعد ذكاء اصطناعي.",
+      "description": "فكرة منصة لتطوير البرمجيات وإدارة المشاريع باستخدام Python وFlask مع محرر أكواد ومساعد ذكاء اصطناعي. مستودع GitHub يحتوي حاليًا على ملف README فقط، والكود لم يُنشر بعد.",
       "technologies": [
         "Python",
         "Flask",
