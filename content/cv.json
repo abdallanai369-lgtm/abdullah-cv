@@ -25,9 +25,82 @@
   },
   "projects": [
     {
+      "id": "ai-automation-scripts",
+      "title": "٢١ سكربت أتمتة بالذكاء الاصطناعي",
+      "status": "نماذج تجريبية مفتوحة المصدر (Demos)",
+      "stage": "prototype",
+      "description": "مجموعة ٢١ سكربت أتمتة لخدمة العملاء في ٦ مجالات (عيادات، مطاعم، ورش، محلات، جيم، شركات خدمات): تذكير مواعيد، رد على التقييمات، متابعة عملاء، تذكير فواتير وغيرها. كل سكربت في مستودع GitHub مستقل بشرح عربي كامل، وكلها نماذج توضيحية بقوالب جاهزة وليست أنظمة مربوطة بحسابات عملاء حقيقيين.",
+      "technologies": [
+        "Python",
+        "Automation",
+        "WhatsApp Business API (planned)",
+        "Prompt Design"
+      ],
+      "features": [
+        "٢١ مستودع عام مستقل بشرح عربي",
+        "صفحة عرض تفاعلية لتجربة كل مجال",
+        "توضيح صريح لما هو حقيقي وما هو محاكاة"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-automation/"
+    },
+    {
+      "id": "booking-page-builder",
+      "title": "منشئ صفحات الحجز للأنشطة الخدمية",
+      "status": "نموذج أولي (Prototype)",
+      "stage": "prototype",
+      "description": "أداة تولّد صفحة حجز عربية جاهزة لأي نشاط خدمي (ورشة، عيادة، سنتر، مدرب) من بياناته: الخدمات والأسعار بالجنيه ومواعيد العمل، مع زر حجز يفتح رسالة واتساب مرتبة للنشاط. نموذج أولي: البيانات محفوظة في الرابط وليست على سيرفر، ولا يوجد دفع إلكتروني.",
+      "technologies": [
+        "HTML/CSS/JS",
+        "Arabic RTL",
+        "WhatsApp Integration"
+      ],
+      "features": [
+        "فورم واحد يولّد صفحة كاملة",
+        "معاينة حية ولينك جاهز للمشاركة",
+        "تحميل الصفحة كملف HTML مستقل"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/booking-builder/"
+    },
+    {
+      "id": "proposal-booking-demos",
+      "title": "خمسة نماذج مقترحة لصفحات حجز",
+      "status": "نماذج تجريبية (Demos)",
+      "stage": "prototype",
+      "description": "خمس صفحات حجز مقترحة بمحتوى تجريبي لعيادات أسنان ومراكز صيانة سيارات (GRIN وAce و32 Dental وAl-Warsha H2 وMotex)، لعرض شكل العمل على العملاء المحتملين. المحتوى كله افتراضي وليست مواقع رسمية لهذه الأنشطة.",
+      "technologies": [
+        "HTML/CSS/JS",
+        "Arabic RTL",
+        "Booking UI"
+      ],
+      "features": [
+        "تصميم عربي متجاوب",
+        "صفحة هبوط + حجز واتساب لكل نشاط",
+        "محتوى تجريبي قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/"
+    },
+    {
+      "id": "esmailz-horror-game",
+      "title": "لعبة رعب Esmailz التفاعلية",
+      "status": "لعبة متصفح (ديمو)",
+      "stage": "prototype",
+      "description": "ديمو لعبة رعب قصيرة مخصصة لصانع محتوى: ٣ أماكن و٤ خضّات ومطاردة نهائية و٤ نهايات حسب قرارات اللاعب، برسوم canvas مباشرة في المتصفح. نموذج لعرض أفكار محتوى تفاعلي للبراندات الشخصية.",
+      "technologies": [
+        "HTML5 Canvas",
+        "JavaScript",
+        "Game Design"
+      ],
+      "features": [
+        "٣ أماكن و٤ مشاهد خضّة مختلفة",
+        "نظام أعصاب وقرارات تؤثر على النهاية",
+        "٤ نهايات مختلفة"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/esmailz-horror/"
+    },
+    {
       "id": "alhuda-alnoor-clinics",
       "title": "عيادات الهدى والنور",
-      "status": "موقع عيادات طبية",
+      "status": "موقع عيادات طبية (نموذج تجريبي)",
       "stage": "published",
       "developer": "Abdallah Mamd",
       "description": "تصميم وتطوير موقع إلكتروني للعيادات الطبية، يهدف إلى تسهيل وصول المرضى إلى الخدمات والتخصصات الطبية وتنظيم طلبات الحجز.",
@@ -52,7 +125,7 @@
     {
       "id": "al-hayah-care",
       "title": "مركز الحياة كير الطبي",
-      "status": "موقع مركز طبي",
+      "status": "موقع مركز طبي (نموذج تجريبي)",
       "stage": "published",
       "developer": "Abdallah Mamd",
       "description": "تصميم وتطوير موقع إلكتروني لمركز طبي، يوفر واجهة رقمية للتعريف بالمركز وخدماته ويساعد المرضى على طلب حجز الكشف.",
