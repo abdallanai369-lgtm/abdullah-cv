@@ -25,6 +25,26 @@
   },
   "projects": [
     {
+      "id": "arkin-one-word-builder",
+      "title": "Arkin (أركين): كلمة واحدة تبني موقع أو تطبيق أو لعبة",
+      "status": "نموذج تجريبي (Prototype)",
+      "stage": "prototype",
+      "description": "نموذج تجريبي من TITAN Digital: تكتب كلمة فيبني موقع أو تطبيق أو لعبة 2D أو لعبة 3D. بالقوالب يشتغل مباشرة في المتصفح، وبوضع الذكاء الاصطناعي يستخدم مفتاح API يضيفه المستخدم نفسه (OpenRouter كمفتاح موحد مع سلسلة نماذج احتياطية). ليس منتجًا نهائيًا ولا عملًا لعميل، وأرقام لوحة التحكم توضيحية. محرك الألعاب محرك ويب صغير مبني على three.js وليس Unity، والدقة 4K خيار عرض يعتمد على الجهاز. المستودع: https://github.com/abdallanai369-lgtm/arkin",
+      "technologies": [
+        "JavaScript",
+        "three.js (WebGL)",
+        "OpenRouter / OpenAI / Anthropic / Gemini / Groq (مفتاح المستخدم)",
+        "Arabic RTL"
+      ],
+      "features": [
+        "بناء من كلمة واحدة بالقوالب",
+        "وضع AI بمفتاح المستخدم مع تبديل تلقائي بين النماذج",
+        "محرك ألعاب 3D ويب صغير",
+        "الكود مفتوح على GitHub"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/arkin/"
+    },
+    {
       "id": "ai-automation-scripts",
       "title": "٢١ سكربت أتمتة بالذكاء الاصطناعي",
       "status": "نماذج تجريبية مفتوحة المصدر (Demos)",
