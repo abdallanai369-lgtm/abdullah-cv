@@ -74,31 +74,6 @@
       "link": "https://alhayahcare-demo.tiiny.site"
     },
     {
-      "id": "alfatem-specialty-clinics",
-      "title": "عيادات الفاطم التخصصية",
-      "status": "موقع عيادات تخصصية",
-      "stage": "published",
-      "developer": "Abdallah Mamd",
-      "description": "تصميم وتطوير موقع إلكتروني للعيادات التخصصية، بهدف تقديم الخدمات الطبية بصورة منظمة وتسهيل تجربة المرضى في التعرف على الأطباء والتخصصات وطلب المواعيد.",
-      "technologies": [
-        "UI/UX",
-        "Web Development",
-        "Arabic RTL",
-        "Booking UI"
-      ],
-      "features": [
-        "عرض التخصصات الطبية",
-        "التعريف بالأطباء والخدمات",
-        "واجهة اختيار الطبيب",
-        "واجهة حجز المواعيد",
-        "جداول مواعيد الأطباء",
-        "واجهة ملفات المرضى",
-        "معلومات التواصل والعنوان",
-        "تصميم عربي متجاوب مع الهواتف"
-      ],
-      "link": "https://alfatemspecialtyclinics.tiiny.site"
-    },
-    {
       "id": "zeno-ai-studio",
       "title": "Zeno AI Studio",
       "status": "نموذج أولي قيد التطوير",
