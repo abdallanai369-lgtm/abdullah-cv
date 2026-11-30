@@ -92,9 +92,9 @@
     {
       "id": "ai-sales-automation",
       "title": "AI Sales & Business Automation",
-      "status": "تطوير وتجارب ونماذج أولية",
+      "status": "تطوير وتجارب ونماذج أولية · ديمو متاح",
       "stage": "development",
-      "description": "أفكار وأنظمة مساعدة للشركات تستخدم الذكاء الاصطناعي والأتمتة لتحسين التسويق والمبيعات وتنظيم العمليات.",
+      "description": "أفكار وأنظمة مساعدة للشركات تستخدم الذكاء الاصطناعي والأتمتة لتحسين التسويق والمبيعات وتنظيم العمليات. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "AI",
         "Automation",
@@ -108,14 +108,15 @@
         "تنظيم بيانات العملاء",
         "أتمتة عمليات التسويق والمبيعات"
       ],
-      "category": "ai"
+      "category": "ai",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-sales-automation/"
     },
     {
       "id": "zeno-ai-studio",
       "title": "Zeno AI Studio",
-      "status": "نموذج أولي قيد التطوير",
+      "status": "نموذج أولي قيد التطوير · ديمو متاح",
       "stage": "development",
-      "description": "منصة لتطوير البرمجيات وإدارة المشاريع، مبنية باستخدام Python وFlask وتضم محرر أكواد ومساعد ذكاء اصطناعي.",
+      "description": "منصة لتطوير البرمجيات وإدارة المشاريع، مبنية باستخدام Python وFlask وتضم محرر أكواد ومساعد ذكاء اصطناعي. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "Python",
         "Flask",
@@ -132,14 +133,15 @@
         "واجهة متجاوبة مع الهواتف"
       ],
       "github": "https://github.com/abdallanai369-lgtm/zeno-ai-studio",
-      "category": "ai"
+      "category": "ai",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-ai-studio/"
     },
     {
       "id": "zeno-x-studio",
       "title": "Zeno X Studio",
-      "status": "Prototype تجريبي",
+      "status": "Prototype تجريبي (ديمو)",
       "stage": "prototype",
-      "description": "منصة محلية لتوليد نماذج المشاريع البرمجية من الأوصاف النصية، مع إمكانية المعاينة والتصدير.",
+      "description": "منصة محلية لتوليد نماذج المشاريع البرمجية من الأوصاف النصية، مع إمكانية المعاينة والتصدير. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "Python",
         "Local Server",
@@ -152,14 +154,15 @@
         "خادم Python محلي",
         "تطوير مبدئي لدعم أنواع مشاريع متعددة"
       ],
-      "category": "ai"
+      "category": "ai",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-x-studio/"
     },
     {
       "id": "anime-ai",
       "title": "ANIME AI",
-      "status": "مشروع قيد التطوير",
+      "status": "مشروع قيد التطوير · ديمو متاح",
       "stage": "development",
-      "description": "أداة ذكاء اصطناعي لإنشاء أفكار ومحتوى YouTube Shorts، من الفكرة والسيناريو حتى العنوان والهاشتاجات.",
+      "description": "أداة ذكاء اصطناعي لإنشاء أفكار ومحتوى YouTube Shorts، من الفكرة والسيناريو حتى العنوان والهاشتاجات. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "Python",
         "Google Gemini"
@@ -170,7 +173,8 @@
         "إنشاء العناوين والأوصاف",
         "اقتراح الهاشتاجات"
       ],
-      "category": "ai"
+      "category": "ai",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/anime-ai/"
     },
     {
       "id": "esmailz-horror-game",
@@ -248,9 +252,9 @@
     {
       "id": "amwaj-restaurant",
       "title": "Amwaj Restaurant",
-      "status": "مشروع واجهة رقمية",
+      "status": "مشروع واجهة رقمية (ديمو)",
       "stage": "prototype",
-      "description": "واجهة رقمية حديثة لمطعم، تركز على تجربة المستخدم وتنظيم المحتوى والاستعداد للنشر.",
+      "description": "واجهة رقمية حديثة لمطعم، تركز على تجربة المستخدم وتنظيم المحتوى والاستعداد للنشر. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "React",
         "TypeScript",
@@ -263,7 +267,7 @@
         "تنظيم صفحات المشروع",
         "تجهيز المشروع للبناء والنشر"
       ],
-      "link": "https://ai.studio/apps/494b0977-f8b4-41d7-814d-08de4ee462d2",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/amwaj-restaurant/",
       "category": "web"
     },
     {
@@ -415,9 +419,9 @@
     {
       "id": "motor-workshop",
       "title": "Motor Workshop Management System",
-      "status": "نظام تجريبي",
+      "status": "نظام تجريبي (ديمو)",
       "stage": "prototype",
-      "description": "نظام تجريبي متكامل لإدارة ورش صيانة ولف المواتير، من أوامر الشغل حتى الحسابات والمخزون.",
+      "description": "نظام تجريبي متكامل لإدارة ورش صيانة ولف المواتير، من أوامر الشغل حتى الحسابات والمخزون. الديمو المنشور بيشتغل في المتصفح بقوالب ثابتة، من غير ذكاء اصطناعي ولا سيرفر.",
       "technologies": [
         "Python",
         "Flask",
@@ -434,7 +438,8 @@
         "لوحة تحكم إدارية",
         "قاعدة بيانات محلية"
       ],
-      "category": "tools"
+      "category": "tools",
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/motor-workshop/"
     },
     {
       "id": "titan-books-shop-pos",
