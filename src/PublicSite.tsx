@@ -115,12 +115,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <span className="project-number" dir="ltr">{String(index + 1).padStart(2, '0')}</span>
         <span className="project-labels">
           {project.stage && <span className={`project-stage stage-${project.stage}`}>{stageLabels[project.stage]}</span>}
-          {project.category && <span className="project-category">{categoryLabels[project.category]}</span>}
+          {project.category && <span style={{ padding: '5px 9px', color: '#9db7c6', background: 'rgba(157,183,198,.06)', border: '1px solid rgba(157,183,198,.18)', borderRadius: 100, fontSize: 10 }}>{categoryLabels[project.category]}</span>}
           {project.status && <span className="project-status">{project.status}</span>}
         </span>
       </div>
       {project.image
-        ? <img className="project-shot" src={project.image} alt={project.title} loading="lazy" />
+        ? <img style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', marginBottom: 17, border: '1px solid #223744', borderRadius: 11, display: 'block', background: '#0b141d' }} src={project.image} alt={project.title} loading="lazy" />
         : <div className="project-icon"><FolderGit2 size={23} /></div>}
       <h3 dir="auto">{project.title}</h3>
       <p className="project-description">{project.description}</p>
