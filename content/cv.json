@@ -42,7 +42,31 @@
         "محرك ألعاب 3D ويب صغير",
         "الكود مفتوح على GitHub"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/arkin/"
+      "link": "https://abdallanai369-lgtm.github.io/arkin/",
+      "category": "ai",
+      "image": "media/arkin.svg"
+    },
+    {
+      "id": "titan-hub",
+      "title": "TITAN Hub: لوحة تحكم أتمتة الواتساب",
+      "status": "نموذج تجريبي (Demo)",
+      "stage": "prototype",
+      "category": "ai",
+      "description": "لوحة تحكم واحدة لـ21 أتمتة واتساب للعيادات والمطاعم والورش والمحلات. تفعيل لكل أتمتة، رسائل جاهزة بالعامية، رابط واتساب جاهز، تشغيل على دفعات، وتصدير CSV. نموذج تجريبي (Demo): الرسائل من قوالب ثابتة، ومفيش إرسال تلقائي ولا ربط بواتساب Business.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "21 أتمتة جاهزة برسائل بالعامية المصرية",
+        "تفعيل وإيقاف لكل أتمتة على حدة",
+        "تشغيل على دفعات وتصدير CSV",
+        "ديمو صريح: قوالب ثابتة بدون إرسال فعلي"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/hub/",
+      "image": "media/hub.svg"
     },
     {
       "id": "ai-automation-scripts",
@@ -61,43 +85,92 @@
         "صفحة عرض تفاعلية لتجربة كل مجال",
         "توضيح صريح لما هو حقيقي وما هو محاكاة"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-automation/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-automation/",
+      "category": "ai",
+      "image": "media/ai-automation.svg"
     },
     {
-      "id": "booking-page-builder",
-      "title": "منشئ صفحات الحجز للأنشطة الخدمية",
-      "status": "نموذج أولي (Prototype)",
-      "stage": "prototype",
-      "description": "أداة تولّد صفحة حجز عربية جاهزة لأي نشاط خدمي (ورشة، عيادة، سنتر، مدرب) من بياناته: الخدمات والأسعار بالجنيه ومواعيد العمل، مع زر حجز يفتح رسالة واتساب مرتبة للنشاط. نموذج أولي: البيانات محفوظة في الرابط وليست على سيرفر، ولا يوجد دفع إلكتروني.",
+      "id": "ai-sales-automation",
+      "title": "AI Sales & Business Automation",
+      "status": "تطوير وتجارب ونماذج أولية",
+      "stage": "development",
+      "description": "أفكار وأنظمة مساعدة للشركات تستخدم الذكاء الاصطناعي والأتمتة لتحسين التسويق والمبيعات وتنظيم العمليات.",
       "technologies": [
-        "HTML/CSS/JS",
-        "Arabic RTL",
-        "WhatsApp Integration"
+        "AI",
+        "Automation",
+        "Data Analysis"
       ],
       "features": [
-        "فورم واحد يولّد صفحة كاملة",
-        "معاينة حية ولينك جاهز للمشاركة",
-        "تحميل الصفحة كملف HTML مستقل"
+        "البحث عن العملاء المحتملين",
+        "تحليل المواقع الإلكترونية",
+        "اكتشاف المشكلات التجارية",
+        "إعداد عروض الخدمات",
+        "تنظيم بيانات العملاء",
+        "أتمتة عمليات التسويق والمبيعات"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/booking-builder/"
+      "category": "ai"
     },
     {
-      "id": "proposal-booking-demos",
-      "title": "خمسة نماذج مقترحة لصفحات حجز",
-      "status": "نماذج تجريبية (Demos)",
-      "stage": "prototype",
-      "description": "خمس صفحات حجز مقترحة بمحتوى تجريبي لعيادات أسنان ومراكز صيانة سيارات (GRIN وAce و32 Dental وAl-Warsha H2 وMotex)، لعرض شكل العمل على العملاء المحتملين. المحتوى كله افتراضي وليست مواقع رسمية لهذه الأنشطة.",
+      "id": "zeno-ai-studio",
+      "title": "Zeno AI Studio",
+      "status": "نموذج أولي قيد التطوير",
+      "stage": "development",
+      "description": "منصة لتطوير البرمجيات وإدارة المشاريع، مبنية باستخدام Python وFlask وتضم محرر أكواد ومساعد ذكاء اصطناعي.",
       "technologies": [
-        "HTML/CSS/JS",
-        "Arabic RTL",
-        "Booking UI"
+        "Python",
+        "Flask",
+        "SQLite"
       ],
       "features": [
-        "تصميم عربي متجاوب",
-        "صفحة هبوط + حجز واتساب لكل نشاط",
-        "محتوى تجريبي قابل للتخصيص"
+        "تسجيل الحسابات وتسجيل الدخول",
+        "إنشاء وإدارة المشاريع",
+        "محرر أكواد داخل المنصة",
+        "حفظ ملفات المشاريع",
+        "معاينة صفحات HTML",
+        "إعدادات مساعد الذكاء الاصطناعي",
+        "قاعدة بيانات SQLite",
+        "واجهة متجاوبة مع الهواتف"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/"
+      "github": "https://github.com/abdallanai369-lgtm/zeno-ai-studio",
+      "category": "ai"
+    },
+    {
+      "id": "zeno-x-studio",
+      "title": "Zeno X Studio",
+      "status": "Prototype تجريبي",
+      "stage": "prototype",
+      "description": "منصة محلية لتوليد نماذج المشاريع البرمجية من الأوصاف النصية، مع إمكانية المعاينة والتصدير.",
+      "technologies": [
+        "Python",
+        "Local Server",
+        "Project Generator"
+      ],
+      "features": [
+        "إنشاء نماذج مواقع إلكترونية",
+        "معاينة المشاريع",
+        "تصدير المشاريع في ملفات ZIP",
+        "خادم Python محلي",
+        "تطوير مبدئي لدعم أنواع مشاريع متعددة"
+      ],
+      "category": "ai"
+    },
+    {
+      "id": "anime-ai",
+      "title": "ANIME AI",
+      "status": "مشروع قيد التطوير",
+      "stage": "development",
+      "description": "أداة ذكاء اصطناعي لإنشاء أفكار ومحتوى YouTube Shorts، من الفكرة والسيناريو حتى العنوان والهاشتاجات.",
+      "technologies": [
+        "Python",
+        "Google Gemini"
+      ],
+      "features": [
+        "توليد أفكار الفيديوهات",
+        "كتابة السيناريوهات",
+        "إنشاء العناوين والأوصاف",
+        "اقتراح الهاشتاجات"
+      ],
+      "category": "ai"
     },
     {
       "id": "esmailz-horror-game",
@@ -115,7 +188,9 @@
         "نظام أعصاب وقرارات تؤثر على النهاية",
         "٤ نهايات مختلفة"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/esmailz-horror/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/esmailz-horror/",
+      "category": "games",
+      "image": "media/esmailz-horror.svg"
     },
     {
       "id": "alhuda-alnoor-clinics",
@@ -140,7 +215,9 @@
         "عرض بيانات العنوان والتواصل",
         "تصميم عربي متجاوب مع الهواتف"
       ],
-      "link": "https://alhudaandalnoorclinics.tiiny.site"
+      "link": "https://alhudaandalnoorclinics.tiiny.site",
+      "category": "web",
+      "image": "media/alhuda.svg"
     },
     {
       "id": "al-hayah-care",
@@ -164,49 +241,9 @@
         "تصميم سهل الاستخدام",
         "واجهة عربية متوافقة مع الهواتف"
       ],
-      "link": "https://alhayahcare-demo.tiiny.site"
-    },
-    {
-      "id": "zeno-ai-studio",
-      "title": "Zeno AI Studio",
-      "status": "نموذج أولي قيد التطوير",
-      "stage": "development",
-      "description": "منصة لتطوير البرمجيات وإدارة المشاريع، مبنية باستخدام Python وFlask وتضم محرر أكواد ومساعد ذكاء اصطناعي.",
-      "technologies": [
-        "Python",
-        "Flask",
-        "SQLite"
-      ],
-      "features": [
-        "تسجيل الحسابات وتسجيل الدخول",
-        "إنشاء وإدارة المشاريع",
-        "محرر أكواد داخل المنصة",
-        "حفظ ملفات المشاريع",
-        "معاينة صفحات HTML",
-        "إعدادات مساعد الذكاء الاصطناعي",
-        "قاعدة بيانات SQLite",
-        "واجهة متجاوبة مع الهواتف"
-      ],
-      "github": "https://github.com/abdallanai369-lgtm/zeno-ai-studio"
-    },
-    {
-      "id": "zeno-x-studio",
-      "title": "Zeno X Studio",
-      "status": "Prototype تجريبي",
-      "stage": "prototype",
-      "description": "منصة محلية لتوليد نماذج المشاريع البرمجية من الأوصاف النصية، مع إمكانية المعاينة والتصدير.",
-      "technologies": [
-        "Python",
-        "Local Server",
-        "Project Generator"
-      ],
-      "features": [
-        "إنشاء نماذج مواقع إلكترونية",
-        "معاينة المشاريع",
-        "تصدير المشاريع في ملفات ZIP",
-        "خادم Python محلي",
-        "تطوير مبدئي لدعم أنواع مشاريع متعددة"
-      ]
+      "link": "https://alhayahcare-demo.tiiny.site",
+      "category": "web",
+      "image": "media/alhayah.svg"
     },
     {
       "id": "amwaj-restaurant",
@@ -226,7 +263,154 @@
         "تنظيم صفحات المشروع",
         "تجهيز المشروع للبناء والنشر"
       ],
-      "link": "https://ai.studio/apps/494b0977-f8b4-41d7-814d-08de4ee462d2"
+      "link": "https://ai.studio/apps/494b0977-f8b4-41d7-814d-08de4ee462d2",
+      "category": "web"
+    },
+    {
+      "id": "demo-al-warsha-h2-auto",
+      "title": "نموذج مقترح: موقع ورشة سيارات (H2 Auto)",
+      "status": "نموذج مقترح (Demo)",
+      "stage": "prototype",
+      "category": "web",
+      "description": "صفحة هبوط لورشة سيارات: خدمات، حجز واتساب، وموقع الورشة. نموذج مقترح (Concept Demo) من TITAN Digital لتوضيح الشكل الممكن لنشاط من هذا النوع — مش عميل فعلي ولا صفحة رسمية للنشاط المذكور.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "تصميم عربي RTL كامل",
+        "صفحة حجز واتساب جاهزة",
+        "نموذج عرض قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/al-warsha-h2-auto/",
+      "image": "media/al-warsha-h2-auto.svg"
+    },
+    {
+      "id": "demo-motex-auto-hub",
+      "title": "نموذج مقترح: مركز خدمة سيارات (Motex Auto Hub)",
+      "status": "نموذج مقترح (Demo)",
+      "stage": "prototype",
+      "category": "web",
+      "description": "صفحة هبوط لمركز خدمة سيارات: خدمات، مميزات، وحجز. نموذج مقترح (Concept Demo) من TITAN Digital لتوضيح الشكل الممكن لنشاط من هذا النوع — مش عميل فعلي ولا صفحة رسمية للنشاط المذكور.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "تصميم عربي RTL كامل",
+        "صفحة حجز واتساب جاهزة",
+        "نموذج عرض قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/motex-auto-hub/",
+      "image": "media/motex-auto-hub.svg"
+    },
+    {
+      "id": "demo-32-dental",
+      "title": "نموذج مقترح: عيادة أسنان (32 Dental Clinic)",
+      "status": "نموذج مقترح (Demo)",
+      "stage": "prototype",
+      "category": "web",
+      "description": "صفحة هبوط لعيادة أسنان: خدمات، كيف تحجز، ومواعيد. نموذج مقترح (Concept Demo) من TITAN Digital لتوضيح الشكل الممكن لنشاط من هذا النوع — مش عميل فعلي ولا صفحة رسمية للنشاط المذكور.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "تصميم عربي RTL كامل",
+        "صفحة حجز واتساب جاهزة",
+        "نموذج عرض قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/32-dental/",
+      "image": "media/32-dental.svg"
+    },
+    {
+      "id": "demo-ace-dental",
+      "title": "نموذج مقترح: عيادة أسنان (Ace Dental Clinic)",
+      "status": "نموذج مقترح (Demo)",
+      "stage": "prototype",
+      "category": "web",
+      "description": "صفحة هبوط لعيادة أسنان مع حجز واتساب سريع. نموذج مقترح (Concept Demo) من TITAN Digital لتوضيح الشكل الممكن لنشاط من هذا النوع — مش عميل فعلي ولا صفحة رسمية للنشاط المذكور.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "تصميم عربي RTL كامل",
+        "صفحة حجز واتساب جاهزة",
+        "نموذج عرض قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ace-dental/",
+      "image": "media/ace-dental.svg"
+    },
+    {
+      "id": "demo-grin-dental",
+      "title": "نموذج مقترح: عيادة أسنان (GRIN Dental Clinic)",
+      "status": "نموذج مقترح (Demo)",
+      "stage": "prototype",
+      "category": "web",
+      "description": "صفحة هبوط لعيادة أسنان بتصميم عصري. نموذج مقترح (Concept Demo) من TITAN Digital لتوضيح الشكل الممكن لنشاط من هذا النوع — مش عميل فعلي ولا صفحة رسمية للنشاط المذكور.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "تصميم عربي RTL كامل",
+        "صفحة حجز واتساب جاهزة",
+        "نموذج عرض قابل للتخصيص"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/grin-dental/",
+      "image": "media/grin-dental.svg"
+    },
+    {
+      "id": "booking-page-builder",
+      "title": "منشئ صفحات الحجز للأنشطة الخدمية",
+      "status": "نموذج أولي (Prototype)",
+      "stage": "prototype",
+      "description": "أداة تولّد صفحة حجز عربية جاهزة لأي نشاط خدمي (ورشة، عيادة، سنتر، مدرب) من بياناته: الخدمات والأسعار بالجنيه ومواعيد العمل، مع زر حجز يفتح رسالة واتساب مرتبة للنشاط. نموذج أولي: البيانات محفوظة في الرابط وليست على سيرفر، ولا يوجد دفع إلكتروني.",
+      "technologies": [
+        "HTML/CSS/JS",
+        "Arabic RTL",
+        "WhatsApp Integration"
+      ],
+      "features": [
+        "فورم واحد يولّد صفحة كاملة",
+        "معاينة حية ولينك جاهز للمشاركة",
+        "تحميل الصفحة كملف HTML مستقل"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/booking-builder/",
+      "category": "tools",
+      "image": "media/booking-builder.svg"
+    },
+    {
+      "id": "meeadak-reminders",
+      "title": "ميعادك (Meeadak): تذكير المواعيد للعيادات والورش",
+      "status": "نموذج تجريبي",
+      "stage": "prototype",
+      "category": "tools",
+      "description": "أداة بسيطة بتجهّز رسالة تذكير واتساب بالعامية لمواعيد العملاء في العيادات والورش.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "features": [
+        "رسالة تذكير جاهزة بالمعاد والتفاصيل",
+        "فتح واتساب بالرسالة مباشرة",
+        "واجهة عربية بسيطة"
+      ],
+      "link": "https://abdallanai369-lgtm.github.io/meeadak/",
+      "image": "media/meeadak.svg"
     },
     {
       "id": "motor-workshop",
@@ -249,44 +433,8 @@
         "متابعة المستحقات",
         "لوحة تحكم إدارية",
         "قاعدة بيانات محلية"
-      ]
-    },
-    {
-      "id": "ai-sales-automation",
-      "title": "AI Sales & Business Automation",
-      "status": "تطوير وتجارب ونماذج أولية",
-      "stage": "development",
-      "description": "أفكار وأنظمة مساعدة للشركات تستخدم الذكاء الاصطناعي والأتمتة لتحسين التسويق والمبيعات وتنظيم العمليات.",
-      "technologies": [
-        "AI",
-        "Automation",
-        "Data Analysis"
       ],
-      "features": [
-        "البحث عن العملاء المحتملين",
-        "تحليل المواقع الإلكترونية",
-        "اكتشاف المشكلات التجارية",
-        "إعداد عروض الخدمات",
-        "تنظيم بيانات العملاء",
-        "أتمتة عمليات التسويق والمبيعات"
-      ]
-    },
-    {
-      "id": "anime-ai",
-      "title": "ANIME AI",
-      "status": "مشروع قيد التطوير",
-      "stage": "development",
-      "description": "أداة ذكاء اصطناعي لإنشاء أفكار ومحتوى YouTube Shorts، من الفكرة والسيناريو حتى العنوان والهاشتاجات.",
-      "technologies": [
-        "Python",
-        "Google Gemini"
-      ],
-      "features": [
-        "توليد أفكار الفيديوهات",
-        "كتابة السيناريوهات",
-        "إنشاء العناوين والأوصاف",
-        "اقتراح الهاشتاجات"
-      ]
+      "category": "tools"
     }
   ],
   "skills": [
