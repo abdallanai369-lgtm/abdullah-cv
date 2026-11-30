@@ -60,7 +60,7 @@ function readableError(error: unknown): string {
   const messages: Record<string, string> = {
     NO_ENDPOINT: 'لم يتم ضبط خادم Gemini بعد. يمكنك استخدام المولد المحلي الآن.',
     GEMINI_NOT_CONFIGURED: 'الخادم يعمل، لكن مفتاح Gemini الجديد لم يُضبط بعد.',
-    RATE_LIMITED: 'وصلت إلى حد الاستخدام المؤقت. انتظر دقيقة ثم حاول مرة أخرى.',
+    RATE_LIMITED: 'الطلبات كترت شوية. استنى دقيقة وجرب تاني.',
     GEMINI_RATE_LIMIT: 'خدمة Gemini مشغولة حاليًا. حاول بعد قليل.',
     OWNER_AUTHORIZATION_REQUIRED: 'رمز النشر غير صحيح أو غير مضبوط في إعدادات المالك.',
     PUBLISH_NOT_CONFIGURED: 'النشر غير مفعل على الخادم بعد.',
@@ -97,11 +97,11 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
 
   useEffect(() => { const box = messagesEndRef.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }, [messages, busy]);
 
-  async function request<T>(path: string, body: object, token = ''): Promise<T> {
+  async function request<T>(path: string, body: object, token = '', timeoutMs = 15000): Promise<T> {
     const base = cleanEndpoint(endpoint);
     if (!base) throw new Error('NO_ENDPOINT');
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 15000);
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
     const response = await fetch(`${base}${path}`, {
       signal: controller.signal,
       method: 'POST',
@@ -149,7 +149,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
     setError('');
     setNotice('');
     try {
-      const generated = await request<Omit<GeneratedWebsite, 'source'>>('/api/generate', { description: value, role });
+      const generated = await request<Omit<GeneratedWebsite, 'source'>>('/api/generate', { description: value, role }, '', 60000);
       setSite({ ...generated, source: 'gemini' });
       setPublishedUrl('');
       setNotice('أنشأ Gemini موقعًا كاملًا. راجع المعاينة واطلب أي تعديل قبل التنزيل أو النشر.');
@@ -170,7 +170,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
         currentHtml: site.html,
         instruction: editInstruction,
         role,
-      });
+      }, '', 60000);
       setSite({ ...generated, source: 'gemini' });
       setEditInstruction('');
       setPublishedUrl('');
@@ -211,8 +211,13 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
       const result = await request<{ reply: string }>('/api/chat', { messages: nextMessages, role });
       setMessages([...nextMessages, { role: 'assistant', content: result.reply }]);
     } catch (requestError) {
+      const code = requestError instanceof Error ? requestError.message : '';
+      if (code === 'RATE_LIMITED' || code === 'GEMINI_RATE_LIMIT') {
+        setMessages([...nextMessages, { role: 'assistant', content: 'الطلبات كترت شوية. استنى دقيقة وجرب تاني.' }]);
+        return;
+      }
       setMessages([...nextMessages, { role: 'assistant', content: demoAssistantReply(value) }]);
-      setError('تعذر الاتصال بالخادم، فرد المساعد التجريبي من المعلومات الجاهزة.');
+      setError('تعذر الاتصال بالنموذج، فرد المساعد التجريبي من المعلومات الجاهزة.');
     } finally {
       setBusy(null);
     }
