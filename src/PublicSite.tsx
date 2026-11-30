@@ -178,7 +178,7 @@ export function PublicSite() {
   const [categoryFilter, setCategoryFilter] = useState<'all' | ProjectCategory>('all');
 
   useEffect(() => {
-    document.title = 'TITAN STARK AI | مساعدك الشخصي للهندسة والأتمتة';
+    document.title = 'TITAN Digital | مواقع وأنظمة وأتمتة للشركات';
   }, []);
 
   useEffect(() => {
@@ -254,8 +254,8 @@ export function PublicSite() {
           <a className="brand" href="#home" onClick={() => setMenuOpen(false)} aria-label="العودة إلى البداية">
             <span className="brand-mark"><Code2 size={23} /></span>
             <span className="brand-copy">
-              <strong>TITAN STARK AI</strong>
-              <small dir="ltr">PERSONAL AI SYSTEM</small>
+              <strong>TITAN Digital</strong>
+              <small>مواقع وأنظمة وأتمتة</small>
             </span>
           </a>
 
