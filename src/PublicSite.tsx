@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { freshDefaultCV } from './cv';
-import type { CVData, Project, ProjectStage, SkillCategory } from './cv';
+import type { CVData, Project, ProjectCategory, ProjectStage, SkillCategory } from './cv';
 import { WebsiteGenerator } from './WebsiteGenerator';
 import { SmartStudio } from './SmartStudio';
 
@@ -53,6 +53,13 @@ const stageLabels: Record<ProjectStage, string> = {
   published: 'منشور',
   prototype: 'نموذج تجريبي',
   development: 'قيد التطوير',
+};
+
+const categoryLabels: Record<ProjectCategory, string> = {
+  ai: 'ذكاء اصطناعي وأتمتة',
+  games: 'ألعاب',
+  web: 'مواقع',
+  tools: 'أدوات',
 };
 
 const coreStages = [
@@ -108,10 +115,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <span className="project-number" dir="ltr">{String(index + 1).padStart(2, '0')}</span>
         <span className="project-labels">
           {project.stage && <span className={`project-stage stage-${project.stage}`}>{stageLabels[project.stage]}</span>}
+          {project.category && <span className="project-category">{categoryLabels[project.category]}</span>}
           {project.status && <span className="project-status">{project.status}</span>}
         </span>
       </div>
-      <div className="project-icon"><FolderGit2 size={23} /></div>
+      {project.image
+        ? <img className="project-shot" src={project.image} alt={project.title} loading="lazy" />
+        : <div className="project-icon"><FolderGit2 size={23} /></div>}
       <h3 dir="auto">{project.title}</h3>
       <p className="project-description">{project.description}</p>
       {project.developer && <div className="project-developer"><UserRound size={14} /><span dir="auto">{project.developer}</span></div>}
@@ -165,6 +175,7 @@ export function PublicSite() {
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [projectFilter, setProjectFilter] = useState<'all' | ProjectStage>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | ProjectCategory>('all');
 
   useEffect(() => {
     document.title = 'TITAN STARK AI | مساعدك الشخصي للهندسة والأتمتة';
@@ -208,9 +219,9 @@ export function PublicSite() {
     { value: cv.skills.length, label: 'مجالات تخصص' },
     { value: cv.profile.employeeCount, label: 'موظف وخبير' },
   ], [cv.projects.length, cv.skills.length, cv.profile.employeeCount]);
-  const visibleProjects = projectFilter === 'all'
-    ? cv.projects.map((project, index) => ({ project, index }))
-    : cv.projects.map((project, index) => ({ project, index })).filter(({ project }) => project.stage === projectFilter);
+  const visibleProjects = cv.projects
+    .map((project, index) => ({ project, index }))
+    .filter(({ project }) => (projectFilter === 'all' || project.stage === projectFilter) && (categoryFilter === 'all' || project.category === categoryFilter));
 
   const githubUrl = safeExternalUrl(cv.profile.github);
   const githubHandle = githubUrl ? new URL(githubUrl).pathname.split('/').filter(Boolean)[0] : '';
@@ -480,6 +491,14 @@ export function PublicSite() {
                 const count = cv.projects.filter((project) => project.stage === stage).length;
                 if (!count) return null;
                 return <button type="button" key={stage} aria-pressed={projectFilter === stage} className={projectFilter === stage ? 'active' : ''} onClick={() => setProjectFilter(stage)}>{stageLabels[stage]} <span>{count}</span></button>;
+              })}
+            </div>
+            <div className="project-filters reveal" role="group" aria-label="تصفية المشاريع حسب المجال">
+              <button type="button" aria-pressed={categoryFilter === 'all'} className={categoryFilter === 'all' ? 'active' : ''} onClick={() => setCategoryFilter('all')}>كل المجالات <span>{cv.projects.length}</span></button>
+              {(Object.keys(categoryLabels) as ProjectCategory[]).map((category) => {
+                const count = cv.projects.filter((project) => project.category === category).length;
+                if (!count) return null;
+                return <button type="button" key={category} aria-pressed={categoryFilter === category} className={categoryFilter === category ? 'active' : ''} onClick={() => setCategoryFilter(category)}>{categoryLabels[category]} <span>{count}</span></button>;
               })}
             </div>
             <div className="projects-grid" aria-live="polite">
