@@ -75,7 +75,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
   const [description, setDescription] = useState('');
   const [messageInput, setMessageInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'أهلًا بك في TITAN Studio. أنا مساعد تجريبي: أرد على أسئلتك عن الخدمات والأسعار والنماذج والتواصل، وأقدر أنشئ لك موقعًا بالقالب المحلي.' },
+    { role: 'assistant', content: 'أهلًا بك في TITAN Studio. اسألني عن الخدمات والنماذج والتواصل، أو صف نشاطك وأنشئ لك موقعًا.' },
   ]);
   const [site, setSite] = useState<GeneratedWebsite | null>(null);
   const [editInstruction, setEditInstruction] = useState('');
@@ -209,7 +209,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
     setError('');
     try {
       const result = await request<{ reply: string }>('/api/chat', { messages: nextMessages, role });
-      setMessages([...nextMessages, { role: 'assistant', content: result.reply }]);
+      setMessages([...nextMessages, { role: 'assistant', content: result.reply.replace(/\*\*/g, '') }]);
     } catch (requestError) {
       const code = requestError instanceof Error ? requestError.message : '';
       if (code === 'RATE_LIMITED' || code === 'GEMINI_RATE_LIMIT') {
@@ -437,7 +437,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
 
       <div className="smart-workspace">
         <div className="assistant-panel">
-          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : 'مساعد تجريبي'}</span></div>
+          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : endpoint ? 'متصل بنموذج Gemini' : 'مساعد تجريبي'}</span></div>
           {!endpoint && <p className="demo-label">{DEMO_ASSISTANT_LABEL}. النموذج السحابي (Gemini) غير متصل حاليًا.</p>}
           <div className="assistant-messages" aria-live="polite">
             {messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}>{message.content}</div>)}
