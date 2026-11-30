@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   Bot,
@@ -25,6 +25,7 @@ import {
 import { androidBridge, isAndroidApp, saveBlob, speak } from './androidBridge';
 import { generateSite } from './WebsiteGenerator';
 import { StarkCommandCenter } from './StarkCommandCenter';
+import { DEMO_ASSISTANT_LABEL, SUGGESTIONS, demoAssistantReply } from './demoAssistant';
 
 type Role = 'client' | 'owner';
 type BusyAction = 'generate' | 'edit' | 'chat' | 'publish' | null;
@@ -74,12 +75,13 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
   const [description, setDescription] = useState('');
   const [messageInput, setMessageInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'أهلًا بك في TITAN Studio. صف نشاطك أو اطلب إنشاء موقع، وسأحوّله إلى معاينة فعلية قابلة للتنزيل.' },
+    { role: 'assistant', content: 'أهلًا بك في TITAN Studio. أنا مساعد تجريبي: أرد على أسئلتك عن الخدمات والأسعار والنماذج والتواصل، وأقدر أنشئ لك موقعًا بالقالب المحلي.' },
   ]);
   const [site, setSite] = useState<GeneratedWebsite | null>(null);
   const [editInstruction, setEditInstruction] = useState('');
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [busy, setBusy] = useState<BusyAction>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [publishedUrl, setPublishedUrl] = useState('');
@@ -93,10 +95,15 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
   const [accessibilityEnabled, setAccessibilityEnabled] = useState(() => android?.isAccessibilityEnabled?.() || false);
   const [deleteArmed, setDeleteArmed] = useState(false);
 
+  useEffect(() => { const box = messagesEndRef.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }, [messages, busy]);
+
   async function request<T>(path: string, body: object, token = ''): Promise<T> {
     const base = cleanEndpoint(endpoint);
     if (!base) throw new Error('NO_ENDPOINT');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
     const response = await fetch(`${base}${path}`, {
+      signal: controller.signal,
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -104,6 +111,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
       },
       body: JSON.stringify(body),
     });
+    window.clearTimeout(timer);
     const data = await response.json().catch(() => ({})) as { error?: string };
     if (!response.ok) throw new Error(data.error || `HTTP_${response.status}`);
     return data as T;
@@ -193,10 +201,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
     }
 
     if (!cleanEndpoint(endpoint)) {
-      setMessages([...nextMessages, {
-        role: 'assistant',
-        content: 'اكتب وصف النشاط في خانة إنشاء الموقع، مثل: مطعم في القاهرة يعرض المنيو والحجز. سأستخدم القالب المحلي إلى أن يتم ضبط اتصال Gemini.',
-      }]);
+      setMessages([...nextMessages, { role: 'assistant', content: demoAssistantReply(value) }]);
       return;
     }
 
@@ -206,7 +211,8 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
       const result = await request<{ reply: string }>('/api/chat', { messages: nextMessages, role });
       setMessages([...nextMessages, { role: 'assistant', content: result.reply }]);
     } catch (requestError) {
-      setError(readableError(requestError));
+      setMessages([...nextMessages, { role: 'assistant', content: demoAssistantReply(value) }]);
+      setError('تعذر الاتصال بالخادم، فرد المساعد التجريبي من المعلومات الجاهزة.');
     } finally {
       setBusy(null);
     }
@@ -426,17 +432,20 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
 
       <div className="smart-workspace">
         <div className="assistant-panel">
-          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : 'مساعدة وإنشاء أولي'}</span></div>
+          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : 'مساعد تجريبي'}</span></div>
+          {!endpoint && <p className="demo-label">{DEMO_ASSISTANT_LABEL}. النموذج السحابي (Gemini) غير متصل حاليًا.</p>}
           <div className="assistant-messages" aria-live="polite">
             {messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}>{message.content}</div>)}
             {busy === 'chat' && <div className="assistant-message assistant"><LoaderCircle className="spin" size={18} /> جاري التفكير…</div>}
+            <div ref={messagesEndRef} />
           </div>
+          {!endpoint && <div className="demo-suggestions">{SUGGESTIONS.map((q) => <button type="button" key={q} disabled={Boolean(busy)} onClick={() => void sendMessage(q)}>{q}</button>)}</div>}
           <form className="assistant-input" onSubmit={(event) => { event.preventDefault(); void sendMessage(); }}>
             <input id="titan-command-input" value={messageInput} onChange={(event) => setMessageInput(event.target.value)} placeholder="اكتب أمرك أو سؤالك…" aria-label="رسالة المساعد" />
             {isAndroidApp() && <button className={`icon-button ${listening ? 'is-listening' : ''}`} type="button" onClick={startListening} aria-label="إدخال صوتي"><Mic size={19} /></button>}
             <button className="icon-button send-button" type="submit" aria-label="إرسال" disabled={Boolean(busy)}><Send size={18} /></button>
           </form>
-          <p className="privacy-note">لا تكتب كلمات مرور أو مفاتيح API في المحادثة.</p>
+          <p className="privacy-note">لا تكتب كلمات مرور أو مفاتيح API في المحادثة. المساعد لا يحتاج أي مفتاح.</p>
         </div>
 
         <div className="ai-builder-panel">
