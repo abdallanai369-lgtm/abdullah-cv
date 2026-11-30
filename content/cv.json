@@ -44,7 +44,7 @@
       ],
       "link": "https://abdallanai369-lgtm.github.io/arkin/",
       "category": "ai",
-      "image": "media/arkin.svg"
+      "image": "media/arkin-one-word-builder.svg"
     },
     {
       "id": "titan-hub",
@@ -66,7 +66,7 @@
         "ديمو صريح: قوالب ثابتة بدون إرسال فعلي"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/hub/",
-      "image": "media/hub.svg"
+      "image": "media/titan-hub.svg"
     },
     {
       "id": "ai-automation-scripts",
@@ -87,7 +87,7 @@
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-automation/",
       "category": "ai",
-      "image": "media/ai-automation.svg"
+      "image": "media/ai-automation-scripts.svg"
     },
     {
       "id": "ai-sales-automation",
@@ -109,7 +109,8 @@
         "أتمتة عمليات التسويق والمبيعات"
       ],
       "category": "ai",
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-sales-automation/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ai-sales-automation/",
+      "image": "media/ai-sales-automation.svg"
     },
     {
       "id": "zeno-ai-studio",
@@ -134,7 +135,8 @@
       ],
       "github": "https://github.com/abdallanai369-lgtm/zeno-ai-studio",
       "category": "ai",
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-ai-studio/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-ai-studio/",
+      "image": "media/zeno-ai-studio.svg"
     },
     {
       "id": "zeno-x-studio",
@@ -155,7 +157,8 @@
         "تطوير مبدئي لدعم أنواع مشاريع متعددة"
       ],
       "category": "ai",
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-x-studio/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/zeno-x-studio/",
+      "image": "media/zeno-x-studio.svg"
     },
     {
       "id": "anime-ai",
@@ -174,7 +177,8 @@
         "اقتراح الهاشتاجات"
       ],
       "category": "ai",
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/anime-ai/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/anime-ai/",
+      "image": "media/anime-ai.svg"
     },
     {
       "id": "esmailz-horror-game",
@@ -194,7 +198,7 @@
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/esmailz-horror/",
       "category": "games",
-      "image": "media/esmailz-horror.svg"
+      "image": "media/esmailz-horror-game.svg"
     },
     {
       "id": "alhuda-alnoor-clinics",
@@ -221,7 +225,7 @@
       ],
       "link": "https://alhudaandalnoorclinics.tiiny.site",
       "category": "web",
-      "image": "media/alhuda.svg"
+      "image": "media/alhuda-alnoor-clinics.svg"
     },
     {
       "id": "al-hayah-care",
@@ -247,7 +251,7 @@
       ],
       "link": "https://alhayahcare-demo.tiiny.site",
       "category": "web",
-      "image": "media/alhayah.svg"
+      "image": "media/al-hayah-care.svg"
     },
     {
       "id": "amwaj-restaurant",
@@ -268,7 +272,8 @@
         "تجهيز المشروع للبناء والنشر"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/amwaj-restaurant/",
-      "category": "web"
+      "category": "web",
+      "image": "media/amwaj-restaurant.svg"
     },
     {
       "id": "demo-al-warsha-h2-auto",
@@ -289,7 +294,7 @@
         "نموذج عرض قابل للتخصيص"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/al-warsha-h2-auto/",
-      "image": "media/al-warsha-h2-auto.svg"
+      "image": "media/demo-al-warsha-h2-auto.svg"
     },
     {
       "id": "demo-motex-auto-hub",
@@ -310,7 +315,7 @@
         "نموذج عرض قابل للتخصيص"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/motex-auto-hub/",
-      "image": "media/motex-auto-hub.svg"
+      "image": "media/demo-motex-auto-hub.svg"
     },
     {
       "id": "demo-32-dental",
@@ -331,7 +336,7 @@
         "نموذج عرض قابل للتخصيص"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/32-dental/",
-      "image": "media/32-dental.svg"
+      "image": "media/demo-32-dental.svg"
     },
     {
       "id": "demo-ace-dental",
@@ -352,7 +357,7 @@
         "نموذج عرض قابل للتخصيص"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/ace-dental/",
-      "image": "media/ace-dental.svg"
+      "image": "media/demo-ace-dental.svg"
     },
     {
       "id": "demo-grin-dental",
@@ -373,7 +378,7 @@
         "نموذج عرض قابل للتخصيص"
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/grin-dental/",
-      "image": "media/grin-dental.svg"
+      "image": "media/demo-grin-dental.svg"
     },
     {
       "id": "booking-page-builder",
@@ -393,7 +398,7 @@
       ],
       "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/booking-builder/",
       "category": "tools",
-      "image": "media/booking-builder.svg"
+      "image": "media/booking-page-builder.svg"
     },
     {
       "id": "meeadak-reminders",
@@ -414,7 +419,7 @@
         "واجهة عربية بسيطة"
       ],
       "link": "https://abdallanai369-lgtm.github.io/meeadak/",
-      "image": "media/meeadak.svg"
+      "image": "media/meeadak-reminders.svg"
     },
     {
       "id": "motor-workshop",
@@ -439,7 +444,8 @@
         "قاعدة بيانات محلية"
       ],
       "category": "tools",
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/motor-workshop/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/motor-workshop/",
+      "image": "media/motor-workshop.svg"
     },
     {
       "id": "titan-books-shop-pos",
@@ -461,7 +467,8 @@
         "إيصال للطباعة وإغلاق يوم مع مطابقة النقدية",
         "نموذج محلي على جهاز واحد، دون مزامنة أو كاميرا لمسح الباركود"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-books/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-books/",
+      "image": "media/titan-books-shop-pos.svg"
     },
     {
       "id": "titan-flow-automation-builder",
@@ -483,7 +490,8 @@
         "تشغيل محلي وعرض نتائج وروابط واتساب",
         "حفظ محلي وتصدير واستيراد JSON، دون خادم أو تكاملات خارجية"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-flow/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-flow/",
+      "image": "media/titan-flow-automation-builder.svg"
     },
     {
       "id": "demo-rihana-restaurant",
@@ -505,7 +513,8 @@
         "تصميم عربي RTL متجاوب",
         "بيانات المطعم والاتصال تجريبية وتحتاج استبدالًا"
       ],
-      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/restaurant-riham/"
+      "link": "https://abdallanai369-lgtm.github.io/titan-digital-demos/restaurant-riham/",
+      "image": "media/demo-rihana-restaurant.svg"
     }
   ],
   "skills": [
