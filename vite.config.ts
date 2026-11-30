@@ -13,8 +13,8 @@ function teamText(value: string): string {
   return value.includes('+') ? `أكثر من ${number} موظف` : `${number} موظفين`;
 }
 
-const title = 'TITAN STARK AI | مساعدك الشخصي للهندسة والأتمتة';
-const description = `TITAN STARK AI مساعد شخصي لإنشاء المواقع والأوامر الصوتية والأتمتة، من TITAN Digital التي تضم ${teamText(cv.profile.employeeCount)} بقيادة المهندس ${cv.profile.owner}.`;
+const title = 'TITAN Digital | مواقع وأنظمة وأتمتة للشركات';
+const description = `TITAN Digital شركة مواقع وأنظمة وأتمتة للشركات، تضم ${teamText(cv.profile.employeeCount)} بقيادة المهندس ${cv.profile.owner}.`;
 const ogDescription = 'مساعد شخصي بأدوات حقيقية: إنشاء ومعاينة وتنزيل المواقع، أوامر Android اختيارية، وأصوات متاحة للمعاينة. النماذج السحابية تحتاج إعدادًا ولا ندّعي عملها دون اتصال.';
 
 export default defineConfig({
