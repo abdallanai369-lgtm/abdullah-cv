@@ -120,7 +120,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
       {project.image
-        ? <img style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', marginBottom: 17, border: '1px solid #223744', borderRadius: 11, display: 'block', background: '#0b141d' }} src={project.image} alt={project.title} loading="lazy" />
+        ? <img style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', marginBottom: 17, border: '1px solid #223744', borderRadius: 11, display: 'block', background: '#0b141d' }} src={project.image} alt={project.title} loading={index < 4 ? 'eager' : 'lazy'} decoding="async" />
         : <div className="project-icon"><FolderGit2 size={23} /></div>}
       <h3 dir="auto">{project.title}</h3>
       <p className="project-description">{project.description}</p>
