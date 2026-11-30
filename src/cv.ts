@@ -26,12 +26,16 @@ export interface SkillCategory {
 
 export type ProjectStage = 'published' | 'prototype' | 'development';
 
+export type ProjectCategory = 'ai' | 'games' | 'web' | 'tools';
+
 export interface Project {
   id?: string;
   title: string;
   description: string;
   status: string;
   stage?: ProjectStage;
+  category?: ProjectCategory;
+  image?: string;
   developer?: string;
   technologies: string[];
   features: string[];
