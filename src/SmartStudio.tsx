@@ -82,6 +82,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [busy, setBusy] = useState<BusyAction>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [modelState, setModelState] = useState<'unknown' | 'ok' | 'down'>('unknown');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [publishedUrl, setPublishedUrl] = useState('');
@@ -94,6 +95,19 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
   const [cameraEnabled, setCameraEnabled] = useState(false);
   const [accessibilityEnabled, setAccessibilityEnabled] = useState(() => android?.isAccessibilityEnabled?.() || false);
   const [deleteArmed, setDeleteArmed] = useState(false);
+
+  useEffect(() => {
+    const base = cleanEndpoint(endpoint);
+    if (!base) { setModelState('unknown'); return; }
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 8000);
+    fetch(`${base}/health`, { signal: controller.signal })
+      .then((response) => response.json())
+      .then((data: { ok?: boolean; geminiConfigured?: boolean; aiConfigured?: boolean }) => setModelState(data.ok && (data.geminiConfigured ?? data.aiConfigured) ? 'ok' : 'down'))
+      .catch(() => setModelState('down'))
+      .finally(() => window.clearTimeout(timer));
+    return () => { controller.abort(); window.clearTimeout(timer); };
+  }, [endpoint]);
 
   useEffect(() => { const box = messagesEndRef.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }, [messages, busy]);
 
@@ -437,7 +451,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
 
       <div className="smart-workspace">
         <div className="assistant-panel">
-          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : endpoint ? 'متصل بنموذج Gemini' : 'مساعد تجريبي'}</span></div>
+          <div className="panel-title"><MessageCircle size={19} /><h3>المساعد</h3><span>{role === 'owner' ? 'أوامر المالك المصرح بها' : endpoint ? (modelState === 'down' ? 'الخادم غير متاح' : 'متصل بنموذج Gemini') : 'مساعد تجريبي'}</span></div>
           {!endpoint && <p className="demo-label">{DEMO_ASSISTANT_LABEL}. النموذج السحابي (Gemini) غير متصل حاليًا.</p>}
           <div className="assistant-messages" aria-live="polite">
             {messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}>{message.content}</div>)}
@@ -454,7 +468,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
         </div>
 
         <div className="ai-builder-panel">
-          <div className="panel-title"><WandSparkles size={19} /><h3>إنشاء موقع</h3><span>{endpoint ? 'عنوان خادم مضبوط · يحتاج فحصًا' : 'محلي + جاهز للاتصال'}</span></div>
+          <div className="panel-title"><WandSparkles size={19} /><h3>إنشاء موقع</h3><span>{!endpoint ? 'محلي + جاهز للاتصال' : modelState === 'ok' ? 'Gemini متصل' : modelState === 'down' ? 'الخادم غير متاح · القالب المحلي يعمل' : 'جاري فحص الاتصال…'}</span></div>
           <label className="sr-only" htmlFor="ai-site-description">وصف موقع العمل</label>
           <textarea id="ai-site-description" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="مثال: عيادة أسنان في القاهرة، أريد موقعًا فاخرًا يعرض الخدمات والأطباء والحجز وواتساب…" rows={7} />
           <button className="button button-primary ai-generate-button" type="button" disabled={!description.trim() || Boolean(busy)} onClick={() => void generateWebsite()}>
@@ -462,7 +476,7 @@ export function SmartStudio({ whatsappNumber }: SmartStudioProps) {
             {busy === 'generate' ? 'جاري بناء الموقع…' : endpoint ? 'إنشاء موقع احترافي بـGemini' : 'إنشاء فوري بالقالب المحلي'}
           </button>
           {!endpoint && <button className="text-button" type="button" onClick={() => role === 'owner' ? setSettingsOpen(true) : setNotice('يمكن لمالك TITAN ضبط اتصال Gemini من داخل التطبيق. المولد المحلي متاح لك الآن.')}>كيف يعمل الاتصال بـGemini؟</button>}
-          <div className="builder-assurances"><span>بدون نصوص وهمية</span><span>معاينة فعلية</span><span>HTML + ZIP</span></div>
+          <div className="builder-assurances"><span>{endpoint ? 'مولّد بالذكاء الاصطناعي، راجعه قبل الاستخدام' : 'بدون نصوص وهمية'}</span><span>معاينة فعلية</span><span>HTML + ZIP</span></div>
         </div>
       </div>
 
